@@ -2,7 +2,8 @@
 # SPDX-FileCopyrightText: Copyright (C) 2026 unlucio and the Bespok3d contributors
 # SPDX-License-Identifier: GPL-3.0-only
 # This plugin's own gate: it must pass from this repo's root, with no sibling repo cloned except
-# lib_bespok3d. This repo ships config, assets and shell only, so its gate is the shared detectors.
+# lib_bespok3d. This repo ships config and shell, gated by the shared detectors, and one Klipper
+# extra (purge-line-back), gated by its tests, ruff and mypy.
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -25,8 +26,16 @@ fi
 
 cd "$REPO_ROOT" || exit 1
 
+PURGE_DIR="$REPO_ROOT/purge-line-back"
+
 echo ""
 echo "u1-klipper-config-enhancers gate"
+
+b3d_python_tools
+
+run_check "pytest (purge-line-back)" pytest_in_dir "$PURGE_DIR" tests
+run_check "ruff (purge-line-back)"   ruff_in_dir "$PURGE_DIR" files tests
+run_check "mypy (purge-line-back)"   mypy_in_dir "$PURGE_DIR" files/klipper/klippy/extras/purge_line_back.py
 
 release_trigger_check "$REPO_ROOT"
 manifest_origin_check "$REPO_ROOT"

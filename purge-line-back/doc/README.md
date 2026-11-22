@@ -9,11 +9,22 @@ your view, instead of running it across the front.
   back of the bed.
 - Adds a `DK_PRINT_START_LINE` macro that draws the relocated line.
 
+- New in 0.2.0: works with the stock start g-code of Orca and Snorca. When a print starts,
+  it finds the stock front purge line in the file and draws the back purge lines instead,
+  for each of the first four filaments (T0 to T3) the print uses. The file itself is never changed.
+
 ## Using it
 
-Install the plugin; the next print's purge line is drawn at the back automatically. No
-slicer changes are needed if your start g-code already calls the Snapmaker print-start
-sequence.
+Install the plugin and print as usual. You do not need to change your start g-code any
+more.
+
+If you already changed your start g-code to call `SM_PRINT_START_LINE`, you do not need to
+touch it: the plugin sees those calls, leaves the file alone, and it keeps working as before.
+You just no longer need it; you can go back to the stock start g-code whenever you like.
+
+If the plugin cannot read the file with certainty (no stock front purge line, an edited one,
+or settings that do not match it), the file prints exactly as the slicer wrote it.
+`klippy.log` says why, on a line that contains `purge_line_back:`.
 
 ## Credit
 

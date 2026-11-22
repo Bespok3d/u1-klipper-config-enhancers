@@ -1,16 +1,17 @@
 {
   "name": "purge-line-back",
   "title": "Purge Line at Back",
-  "version": "0.1.1",
+  "version": "0.2.0",
+  "min_daemon_version": "0.10.1",
   "author": "bespoked",
-  "description": "Relocates the print-start purge line from the front of the build plate to the back, keeping it clear of the printed part. Overrides the stock SM_PRINT_START_LINE_EXTRUDER_* macros for all four tools. Works only on the Snapmaker U1.",
+  "description": "Relocates the print-start purge line from the front of the build plate to the back, keeping it clear of the printed part. Overrides the stock SM_PRINT_START_LINE_EXTRUDER_* macros for all four tools. With the stock Orca or Snorca start G-code, it also swaps the stock front purge line for the back purge lines as the print is read, so no start G-code change is needed; the file itself is never changed. Works only on the Snapmaker U1.",
   "tagline": "Move the print-start purge line to the back of the bed.",
   "category": "tuning",
   "channel": "stable",
   "printer_specific": true,
   "changelog": "doc/CHANGELOG.md",
   "published_at": "2026-03-01",
-  "updated_at": "2026-03-12",
+  "updated_at": "2026-11-22",
   "source": "https://github.com/Bespok3d/u1-klipper-config-enhancers",
   "publisher": "PLACEHOLDER",
   "provides": [
@@ -27,11 +28,16 @@
     "variables": []
   },
   "permissions": [
+    "klipper-extra",
     "klipper-config",
     "restart"
   ],
   "install": {
     "place": [
+      {
+        "class": "klipper-extra",
+        "src": "files/klipper/klippy/extras/purge_line_back.py"
+      },
       {
         "class": "klipper-config",
         "src": "files/cfg/klipper/purge-line-back.cfg"

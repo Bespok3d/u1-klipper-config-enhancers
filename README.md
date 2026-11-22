@@ -5,10 +5,11 @@
 ![printer](https://img.shields.io/badge/printer-Snapmaker%20U1-informational)
 ![stock firmware](https://img.shields.io/badge/stock%20firmware-no%20flashing-brightgreen)
 
-A small co-repo of config-only Bespok3d plugins for the Snapmaker U1: each one drops a single
+A small co-repo of mostly config-only Bespok3d plugins for the Snapmaker U1: each one drops a
 Klipper or Moonraker config include and asks the daemon to restart the affected service. No
-scripts, no patches, no binaries. They are the simplest worked example of the plugin model and a
-good template for a multi-plugin repo that publishes its own sub-list.
+scripts, no patches, no binaries; purge-line-back also carries one small Klipper extra. They
+are the simplest worked example of the plugin model and a good template for a multi-plugin repo
+that publishes its own sub-list.
 
 Plugins:
 
@@ -32,7 +33,8 @@ u1-klipper-config-enhancers/
   dist/                     # build output (gitignored)
 ```
 
-Each plugin declares WHAT, never HOW: a destination `class` (`klipper-config` / `moonraker-config`)
+Each plugin declares WHAT, never HOW: a destination `class` (`klipper-config` / `moonraker-config` /
+`klipper-extra`)
 and a `restart` hook (`klipper` / `moonraker`). The adapter on the printer maps the class to a real
 path and realizes the restart.
 

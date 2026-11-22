@@ -11,10 +11,10 @@ If you are a non-Claude tool, `AGENTS.md` points you here.
 
 ## What this repo ships
 
-This repo is a small co-repo of config-only Bespok3d plugins for the Snapmaker U1: each one drops a
-single Klipper or Moonraker config include and asks the daemon to restart the affected service. No
-scripts, no patches, no binaries. It ships four plugins, each carrying Klipper or Moonraker config
-only, no Python:
+This repo is a small co-repo of mostly config-only Bespok3d plugins for the Snapmaker U1: each one
+drops a Klipper or Moonraker config include and asks the daemon to restart the affected service. No
+scripts, no patches, no binaries. It ships four plugins; three carry Klipper or Moonraker config
+only, and purge-line-back also carries Python (a Klipper extra):
 
 - **cpu-temp**: adds the Rockchip SoC as a Klipper `temperature_sensor`.
 - **idle-timeout**: sets how long the printer stays awake before powering its motors down (overrides
@@ -70,8 +70,9 @@ templates and places the files, wires the symlinks, and restarts the named servi
    submodule; if you cloned without it, run
    `git submodule sync --recursive && git submodule update --init --recursive` first
    (CONTRIBUTING.md has the whole setup).
-   This repo ships config, patches, assets, and shell, so the gate runs the shared workspace detectors:
-   workflow-pinning, the em-dash guard, and shellcheck.
+   This repo ships config, shell and one Klipper extra (Python), so the gate runs the shared
+   workspace detectors: workflow-pinning, the em-dash guard, and shellcheck. It also runs ruff, mypy,
+   and pytest over the plugin's Python (see `scripts/check.sh` for the exact targets).
 5. **On a gate failure, fix the cause.** Never hand-wave a real smell away. If a detector is genuinely
    wrong about a line, the fix is a per-instance justified allow at the smell
    (`# gate-allow <metric>: <reason>`, with a reason that survives "why is THIS one ok?"), never a
