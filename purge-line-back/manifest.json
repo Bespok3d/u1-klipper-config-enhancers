@@ -1,7 +1,7 @@
 {
   "name": "purge-line-back",
   "title": "Purge Line at Back",
-  "version": "0.2.0-pre",
+  "version": "0.2.0",
   "min_daemon_version": "0.10.1",
   "author": "bespoked",
   "description": "Relocates the print-start purge line from the front of the build plate to the back, keeping it clear of the printed part. Overrides the stock SM_PRINT_START_LINE_EXTRUDER_* macros for all four tools. With the stock Orca or Snorca start G-code, it also swaps the stock front purge line for the back purge lines as the print is read, so no start G-code change is needed; the file itself is never changed. Works only on the Snapmaker U1.",
