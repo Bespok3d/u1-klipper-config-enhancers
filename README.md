@@ -5,6 +5,8 @@
 ![printer](https://img.shields.io/badge/printer-Snapmaker%20U1-informational)
 ![stock firmware](https://img.shields.io/badge/stock%20firmware-no%20flashing-brightgreen)
 
+[Website](https://bespok3d.app/) · [Docs](https://bespok3d.app/docs/) · [Release announcements](https://bespok3d.app/docs/releases/)
+
 A small co-repo of mostly config-only Bespok3d plugins for the Snapmaker U1: each one drops a
 Klipper or Moonraker config include and asks the daemon to restart the affected service. No
 scripts, no patches, no binaries; purge-line-back also carries one small Klipper extra. They
