@@ -42,11 +42,11 @@ path and realizes the restart.
 
 ## Build locally
 
-Needs Node.js 20+. Builds run through the shared `Bespok3d/b3-builder` tool:
+Needs Node.js 20+. Builds run through the shared `@bespok3d/builder` tool:
 
 ```sh
-npm install github:Bespok3d/b3-builder
-npx b3-builder build --source ./cpu-temp --atom-repo Bespok3d/u1-klipper-config-enhancers
+npm install -g @bespok3d/builder
+b3-builder build --source ./cpu-temp --atom-repo Bespok3d/u1-klipper-config-enhancers
 # -> dist/cpu-temp-<ver>.b3 + dist/cpu-temp.atom.json
 ```
 
